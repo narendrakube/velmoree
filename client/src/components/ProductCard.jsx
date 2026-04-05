@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ScrollReveal, fadeInUp } from '../hooks/useFramerScroll';
 
 function ProductCard({ product, index = 0 }) {
   const getCategoryIcon = (category) => {
@@ -14,32 +13,33 @@ function ProductCard({ product, index = 0 }) {
   };
 
   return (
-    <ScrollReveal variants={fadeInUp} delay={index * 0.1}>
-      <article className="product-card">
-        <motion.div
-          className="product-card__image-container"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.4 }}
-        >
-          <div className="product-card__image-placeholder">
-            <span className="product-card__icon">{getCategoryIcon(product.category)}</span>
-          </div>
-          {product.intensity && (
-            <span className="product-card__intensity">{product.intensity}%</span>
-          )}
-        </motion.div>
-
-        <div className="product-card__content">
-          <span className="product-card__category">{product.category.replace('-', ' ')}</span>
-          <h3 className="product-card__title">{product.name}</h3>
-          <p className="product-card__description">{product.description}</p>
-          <Link to={`/products`} className="product-card__cta">
-            Learn More
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </Link>
+    <article className="product-card">
+      <motion.div
+        className="product-card__image-container"
+        whileHover={{ scale: 1.05 }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: index * 0.1 }}
+      >
+        <div className="product-card__image-placeholder">
+          <span className="product-card__icon">{getCategoryIcon(product.category)}</span>
         </div>
+        {product.intensity && (
+          <span className="product-card__intensity">{product.intensity}%</span>
+        )}
+      </motion.div>
+
+      <div className="product-card__content">
+        <span className="product-card__category">{product.category.replace('-', ' ')}</span>
+        <h3 className="product-card__title">{product.name}</h3>
+        <p className="product-card__description">{product.description}</p>
+        <Link to={`/products`} className="product-card__cta">
+          Learn More
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </Link>
+      </div>
 
         <style>{`
           .product-card {
@@ -143,7 +143,6 @@ function ProductCard({ product, index = 0 }) {
           }
         `}</style>
       </article>
-    </ScrollReveal>
   );
 }
 

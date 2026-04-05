@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { user, isAdmin, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,11 +21,20 @@ function Navbar() {
     setIsMobileMenuOpen(false);
   }, [location]);
 
-  const navLinks = [
+  const baseLinks = [
     { to: '/', label: 'Home' },
     { to: '/products', label: 'Products' },
     { to: '/about', label: 'About' },
     { to: '/contact', label: 'Contact' },
+  ];
+
+  const authLinks = user ? [
+    ...(isAdmin ? [{ to: '/admin', label: 'Admin' }] : []),
+    { to: '/orders', label: 'Orders' },
+    { label: 'Logout', onClick: logout, isButton: true },
+  ] : [
+    { to: '/signin', label: 'Sign In' },
+    { to: '/signup', label: 'Sign Up' },
   ];
 
   return (
@@ -34,14 +45,23 @@ function Navbar() {
         </Link>
 
         <ul className="navbar__links">
-          {navLinks.map(({ to, label }) => (
-            <li key={to}>
-              <Link
-                to={to}
-                className={`navbar__link ${location.pathname === to ? 'navbar__link--active' : ''}`}
-              >
-                {label}
-              </Link>
+          {[...baseLinks, ...authLinks].map((link, i) => (
+            <li key={link.to || `auth-${i}`}>
+              {link.isButton ? (
+                <button
+                  onClick={link.onClick}
+                  className="navbar__link navbar__link--button"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <Link
+                  to={link.to}
+                  className={`navbar__link ${location.pathname === link.to ? 'navbar__link--active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -61,14 +81,23 @@ function Navbar() {
 
       <div className={`navbar__mobile-menu ${isMobileMenuOpen ? 'navbar__mobile-menu--open' : ''}`}>
         <ul className="navbar__mobile-links">
-          {navLinks.map(({ to, label }) => (
-            <li key={to}>
-              <Link
-                to={to}
-                className={`navbar__mobile-link ${location.pathname === to ? 'navbar__mobile-link--active' : ''}`}
-              >
-                {label}
-              </Link>
+          {[...baseLinks, ...authLinks].map((link, i) => (
+            <li key={link.to || `mobile-auth-${i}`}>
+              {link.isButton ? (
+                <button
+                  onClick={() => { link.onClick(); setIsMobileMenuOpen(false); }}
+                  className="navbar__mobile-link navbar__mobile-link--button"
+                >
+                  {link.label}
+                </button>
+              ) : (
+                <Link
+                  to={link.to}
+                  className={`navbar__mobile-link ${location.pathname === link.to ? 'navbar__mobile-link--active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -146,6 +175,42 @@ function Navbar() {
         .navbar__link:hover::after,
         .navbar__link--active::after {
           width: 100%;
+        }
+
+        .navbar__link--button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-family: var(--font-body);
+          font-size: 0.9rem;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--color-text-light);
+          position: relative;
+          padding: 0.5rem 0;
+          transition: color 0.3s ease;
+        }
+
+        .navbar__link--button:hover {
+          color: var(--color-secondary);
+        }
+
+        .navbar__mobile-link--button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-family: var(--font-body);
+          font-size: 1rem;
+          font-weight: 500;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--color-text-light);
+          transition: color 0.3s ease;
+        }
+
+        .navbar__mobile-link--button:hover {
+          color: var(--color-secondary);
         }
 
         .navbar__mobile-toggle {

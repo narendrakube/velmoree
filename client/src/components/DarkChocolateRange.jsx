@@ -186,8 +186,8 @@ function DarkChocolateRange() {
           height: 200px;
           background: linear-gradient(
             135deg,
-            hsl(25, ${20 + (90 - 70) * 0.5}%, ${15 + (90 - 70) * 0.3}%) 0%,
-            hsl(20, 60%, ${10 + (90 - 70) * 0.3}%) 100%
+            hsl(25, 30%, 21%) 0%,
+            hsl(20, 60%, 16%) 100%
           );
           border-radius: var(--border-radius-lg);
           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);

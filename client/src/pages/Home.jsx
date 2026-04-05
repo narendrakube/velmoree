@@ -12,11 +12,13 @@ function Home() {
     <div className="home">
       <Hero />
       <MarqueeStrip />
-      <ProductShowcase />
-      <WhyVelmoree />
-      <DarkChocolateRange />
-      <Testimonials />
-      <CTASection />
+      <main>
+        <ProductShowcase />
+        <WhyVelmoree />
+        <DarkChocolateRange />
+        <Testimonials />
+        <CTASection />
+      </main>
     </div>
   );
 }

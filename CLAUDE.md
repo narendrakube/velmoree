@@ -22,12 +22,27 @@ npm run dev:server   # Express server only
 - `GET /api/products/:id` - Single product
 - `POST /api/contact` - Contact form submission
 
+## Products
+- Chocolate Powder
+- Cocoa Powder
+- Cocoa Butter
+- Cocoa Mass
+- 70% Dark Chocolates
+- 80% Dark Chocolates
+- 90% Dark Chocolates
+- Ready-to-Make Chocolate Mix
+
 ## Environment
 - Server port: 3001
 - Vite dev server: 5173
 - CORS allowed origin: http://localhost:5173
 
 ## Design
-- Dark luxury aesthetic with espresso browns and gold accents
+-  luxury aesthetic with espresso browns and gold accents
 - Playfair Display for headings, DM Sans for body, Cormorant Garamond for accents
 - CSS variables defined in globals.css
+
+## Admin Page
+- Users report
+- Order report, status 
+

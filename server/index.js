@@ -1,7 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { products } from './data/products.js';
+import authRoutes from './src/routes/auth.routes.js';
+import productsRoutes from './src/routes/products.routes.js';
+import ordersRoutes from './src/routes/orders.routes.js';
+import prisma from './src/lib/prisma.js';
 
 dotenv.config();
 
@@ -9,30 +12,14 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:5173'
+  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  credentials: true,
 }));
 app.use(express.json());
 
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', brand: 'Velmoree' });
-});
-
-// Get all products
-app.get('/api/products', (req, res) => {
-  res.json(products);
-});
-
-// Get single product by ID
-app.get('/api/products/:id', (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const product = products.find(p => p.id === id);
-
-  if (!product) {
-    return res.status(404).json({ error: 'Product not found' });
-  }
-
-  res.json(product);
 });
 
 // Contact form submission
@@ -43,7 +30,6 @@ app.post('/api/contact', (req, res) => {
     return res.status(400).json({ error: 'Name, email, and message are required' });
   }
 
-  // Log the contact submission
   console.log('Contact form submission:', { name, email, company, message, timestamp: new Date().toISOString() });
 
   res.json({
@@ -52,6 +38,12 @@ app.post('/api/contact', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
+// Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/products', productsRoutes);
+app.use('/api/orders', ordersRoutes);
+
+app.listen(PORT, async () => {
   console.log(`Velmoree server running on http://localhost:${PORT}`);
+  console.log(`Database: SQLite (Prisma)`);
 });

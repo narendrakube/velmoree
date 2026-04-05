@@ -2,15 +2,29 @@
    VELMOREE - Global Styles & CSS Variables
    ========================================== */
 
+/* Home page styles */
+.home {
+  min-height: 100vh;
+}
+
+.home main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================
+   VELMOREE - Global Styles & CSS Variables
+   ========================================== */
+
 :root {
-  /* Color Palette */
-  --color-primary: #1A0A00;
+  /* Color Palette - Dark Luxury Chocolate */
+  --color-primary: #1A0E07;
   --color-secondary: #C8973A;
-  --color-accent: #F5ECD7;
-  --color-surface: #2E1503;
-  --color-text-light: #FAF0DC;
-  --color-text-dark: #1A0A00;
-  --color-text-muted: rgba(250, 240, 220, 0.6);
+  --color-accent: #E8D5B5;
+  --color-surface: #2D1810;
+  --color-text-light: #F5EDE4;
+  --color-text-dark: #1A0E07;
+  --color-text-muted: rgba(245, 237, 228, 0.6);
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -140,7 +154,7 @@ img {
 }
 
 .btn-primary:hover {
-  background: #d4a543;
+  background: #c8973a;
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
 }
@@ -152,8 +166,9 @@ img {
 }
 
 .btn-secondary:hover {
-  background: rgba(200, 151, 58, 0.1);
+  background: rgba(200, 151, 58, 0.15);
   border-color: var(--color-secondary);
+  color: var(--color-secondary);
 }
 
 /* Animations */

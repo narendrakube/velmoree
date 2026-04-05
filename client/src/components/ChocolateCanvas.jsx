@@ -9,6 +9,7 @@ function ChocolateCanvas() {
   const animationRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const images = [];
@@ -31,11 +32,21 @@ function ChocolateCanvas() {
     };
 
     const loadAllImages = async () => {
-      for (let i = 1; i <= TOTAL_FRAMES; i++) {
-        images.push(await loadImage(i));
+      try {
+        for (let i = 1; i <= TOTAL_FRAMES; i++) {
+          images.push(await loadImage(i));
+        }
+        const validImages = images.filter(Boolean);
+        if (validImages.length === 0) {
+          setError(true);
+          return;
+        }
+        imagesRef.current = validImages;
+        setLoaded(true);
+      } catch (err) {
+        console.error('Error loading images:', err);
+        setError(true);
       }
-      imagesRef.current = images.filter(Boolean);
-      setLoaded(true);
     };
 
     loadAllImages();
@@ -48,7 +59,7 @@ function ChocolateCanvas() {
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || error) return;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
@@ -94,7 +105,15 @@ function ChocolateCanvas() {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [loaded]);
+  }, [loaded, error]);
+
+  if (error) {
+    return (
+      <div className="canvas-error">
+        <p className="canvas-error__text">Unable to load chocolate animation</p>
+      </div>
+    );
+  }
 
   if (!loaded) {
     return (

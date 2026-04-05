@@ -15,6 +15,8 @@ function Hero() {
         <ChocolateCanvas />
       </motion.div>
 
+      <div className="hero__gradient"></div>
+
       <motion.div
         className="hero__content"
         style={{ y: contentY, opacity: contentOpacity }}
@@ -118,6 +120,21 @@ function Hero() {
           height: 100%;
           background: var(--color-secondary);
           transition: width 0.3s ease;
+        }
+
+        .canvas-error {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--color-text-light);
+        }
+
+        .canvas-error__text {
+          font-family: var(--font-body);
+          font-size: 1.2rem;
+          color: var(--color-text-muted);
         }
 
         .hero__gradient {

@@ -89,17 +89,8 @@ function ProductShowcase() {
 
         @media (max-width: 768px) {
           .product-showcase__grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
+            grid-template-columns: 1fr;
             gap: 1.5rem;
-            padding-bottom: 1rem;
-            -webkit-overflow-scrolling: touch;
-          }
-
-          .product-showcase__grid > * {
-            min-width: 85vw;
-            scroll-snap-align: start;
           }
         }
       `}</style>

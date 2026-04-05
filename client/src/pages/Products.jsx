@@ -1,12 +1,36 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 function Products() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [ref, isVisible] = useScrollAnimation({ threshold: 0.1 });
+  const [isVisible, setIsVisible] = useState(false);
+  const headerRef = useRef(null);
+
+  useEffect(() => {
+    // Make header visible immediately on mount for better UX
+    setIsVisible(true);
+  }, []);
+
+  // Scroll animation for content section
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(headerRef.current);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (headerRef.current) {
+      observer.observe(headerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -25,9 +49,8 @@ function Products() {
 
   const categories = [
     { id: 'all', label: 'All Products' },
-    { id: 'ingredients', label: 'Cocoa Ingredients' },
     { id: 'dark-chocolate', label: 'Dark Chocolates' },
-    { id: 'beverages', label: 'Beverages' },
+    { id: 'ingredients', label: 'Ingredients' },
   ];
 
   const filteredProducts = selectedCategory === 'all'
@@ -38,7 +61,6 @@ function Products() {
     const icons = {
       'ingredients': '◆',
       'dark-chocolate': '■',
-      'beverages': '●',
     };
     return icons[category] || '◆';
   };
@@ -61,7 +83,7 @@ function Products() {
     <div className="products-page">
       <div className="products-page__hero">
         <div className="container">
-          <div className={`products-page__header reveal ${isVisible ? 'visible' : ''}`} ref={ref}>
+          <div className={`products-page__header reveal ${isVisible ? 'visible' : ''}`} ref={headerRef}>
             <span className="accent-text">Our Collection</span>
             <h1>Products</h1>
             <p className="products-page__description">
@@ -96,8 +118,8 @@ function Products() {
                   <div className="product-item__placeholder">
                     <span className="product-item__icon">{getCategoryIcon(product.category)}</span>
                   </div>
-                  {product.intensity && (
-                    <span className="product-item__badge">{product.intensity}%</span>
+                  {product.price && (
+                    <span className="product-item__badge">${product.price.toFixed(2)}</span>
                   )}
                 </div>
 
@@ -105,11 +127,11 @@ function Products() {
                   <span className="product-item__category">{product.category.replace('-', ' ')}</span>
                   <h3 className="product-item__name">{product.name}</h3>
                   <p className="product-item__description">{product.description}</p>
-                  <div className="product-item__tags">
-                    {product.tags.slice(0, 3).map(tag => (
-                      <span key={tag} className="product-item__tag">{tag}</span>
-                    ))}
-                  </div>
+                  {product.category && (
+                    <div className="product-item__category-tag">
+                      <span className="product-item__tag">{product.category}</span>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
